@@ -12,7 +12,7 @@ title: CV
 ### University of British Columbia
 BASc, Biomedical Engineering (Biomaterials and Cellular Specialization) · Vancouver, BC · Sep 2023 – May 2027
 
-* UBC iGEM Co-Director, UBREC VP Operations, UBC MakeMed Advisor
+* UBC iGEM Director, UBREC VP Operations, UBC MakeMed Advisor
 
 ### Queen's University
 BASc, Engineering · Kingston, ON · Sep 2022 – Apr 2023
@@ -30,24 +30,25 @@ Engineering Co-op Student, Instrumentation · Vancouver, BC · Sep 2025 – Apr 
 * Classified and imaged cancer tumour histology slides using SIFT in Fiji/ImageJ.
 * Researched argon and oxygen plasma etching for adhesion to high-energy surfaces.
 * Filtered and processed 3D scan data in MATLAB, simplifying meshes and removing node clusters.
-* Machined and water-jet cut sheet metal for Level 1 laboratory standardization.
+* Machined and water-jet cut sheet metal for Level 1 laboratory standardization and for laboratory automation tasks on liquid handlers.
 * Produced over 100 SolidWorks parts for visualization and manufacturing.
 * Presented updates, results and demonstrations at weekly meetings.
 
 ### UBC International Genetically Engineered Machine (iGEM)
 Vancouver, BC · Oct 2023 – Present
 
-**Co-Director (2025 – present).** Project: FAST, a Fluorescent Antibiotic Susceptibility Test
+**Director (2025 – present).** Project: FAST, a Fluorescent Antibiotic Susceptibility Test
 
-* Review engineering processes for microfluidic chip design and manufacturing, bioreactor design and plasmid design.
-* Organize and host weekly meetings for 52 members.
-* Lead project organization, timeline, workflow and competition strategy.
-* Teach workshops on synthetic biology, computer-aided design and biomanufacturing.
-* Coordinate safety training, lab inventory and budgeting.
+* Won Best Diagnostics Project and a Gold Medal for Excellence in Synthetic Biology at iGEM 2026; Top 5 undergraduate team for Best Hardware.
+* Reviewed engineering processes for microfluidic chip design and manufacturing, bioreactor design and plasmid design.
+* Organized and hosted weekly meetings for 52 members.
+* Led project organization, timeline, workflow and competition strategy.
+* Taught workshops on synthetic biology, computer-aided design and biomanufacturing.
+* Coordinated safety training, lab inventory and budgeting.
 
 **Dry Lab Lead (2024–25).** Project: meduCA, Microbes Enabling Decarbonized Urbanization via Carbonic Anhydrase
 
-* Gold Medal at iGEM 2025; nominated for Best Software and Best Space Project.
+* Gold Medal at iGEM 2025; Top 5 for Best Software and Best Space Project.
 * Cultured proteobacteria and cyanobacteria in two custom bioreactors, with 124% improved growth.
 * Designed over 100 custom SolidWorks models for fused deposition manufacturing.
 * Optimized biomaterial composition using alginate, CMC and other polymers.
@@ -55,7 +56,7 @@ Vancouver, BC · Oct 2023 – Present
 
 **Dry Lab Member (2023–24).** Project: nuCloud
 
-* Won Best Hardware and Best Sustainable Development Impact, achieved a Gold Medal, and was nominated for Best Biomanufacturing Project at iGEM 2024.
+* Won Best Hardware and Best Sustainable Development Impact, achieved a Gold Medal, and placed Top 5 for Best Biomanufacturing Project at iGEM 2024.
 * Designed and built four E. coli bioreactors with 41% more growth than traditional flask culture.
 * Designed 44 microfluidic mixer chips in AutoCAD across more than 10 designs, simulated flow in SolidWorks and COMSOL, and validated them experimentally in PMMA.
 
