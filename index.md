@@ -11,7 +11,7 @@ My work sits where mechanical design meets the wet lab. I CAD and build the equi
 
 ## What I'm doing now
 
-- **Co-Director, UBC iGEM.** I lead a 52-member synthetic biology team building FAST, a fluorescent antibiotic susceptibility test. Our last two projects won Gold Medals at the iGEM Grand Jamboree, along with the Best Hardware award in 2024.
+- **Director, UBC iGEM.** I led a 52-member synthetic biology team to build FAST, a fluorescent antibiotic susceptibility test. It won Best Diagnostics Project and a Gold Medal at iGEM 2026. That makes three Gold Medals in a row for our team, along with the Best Hardware award in 2024.
 - **VP Operations, UBREC.** I run logistics and sponsorships for the Undergraduate Biomedical Robotics Engineering Competition.
 - Most recently, I was an **engineering co-op at BC Cancer's Genome Sciences Centre**, where I designed molds for silicone casting and researched plasma etching for adhesion.
 
