@@ -77,6 +77,29 @@
   border-color: var(--color-link);
 }
 
+.commission-form .form-extras {
+  margin: 0.9em 0 0;
+}
+
+.commission-form .form-extras legend {
+  margin-bottom: 0.25em;
+  font-size: 1em;
+  font-weight: 500;
+}
+
+.commission-form .form-extras label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0 1.25em 0.25em 0;
+  font-weight: 400;
+}
+
+.commission-form .form-extras input {
+  width: auto;
+  accent-color: var(--color-link);
+}
+
 .commission-form .form-row-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;

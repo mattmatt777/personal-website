@@ -19,6 +19,7 @@ I take on small 3D printing jobs from my own printer in West Vancouver: replacem
 - **Printer:** Bambu Lab A1
 - **Build volume:** up to 256 × 256 × 256 mm in one piece. Larger parts can be split and joined.
 - **Design help:** don't have a model yet? I can CAD simple parts from a sketch, a photo or a broken original. Design work is quoted per job.
+- **Extras:** embedded magnets, spare or replacement parts, assembly of multi-part prints, and post-processing to clean up and finish your parts.
 
 ## Materials
 
@@ -44,6 +45,7 @@ Every job gets a quote before I print anything. As a rough guide:
     <tr><th>Base fee per order</th><td>$10</td></tr>
     <tr><th>Material and print time</th><td>Quoted per order, typically around $30/kg of filament</td></tr>
     <tr><th>Design work</th><td>Quoted per job</td></tr>
+    <tr><th>Extras and post-processing</th><td>Quoted per job</td></tr>
     <tr><th>Minimum order</th><td>None for single-colour prints. Multi-colour prints have a minimum of <span class="placeholder">[$X]</span></td></tr>
   </tbody>
 </table>
@@ -98,6 +100,14 @@ Orders in the Lower Mainland are ready within 2 weeks of approving the quote. Yo
     </div>
   </div>
 
+  <fieldset class="form-extras">
+    <legend>Extras <small>(optional)</small></legend>
+    <label><input type="checkbox" name="extras" value="Magnets"> Embedded magnets</label>
+    <label><input type="checkbox" name="extras" value="Spare parts"> Spare or replacement parts</label>
+    <label><input type="checkbox" name="extras" value="Assembly"> Assembly</label>
+    <label><input type="checkbox" name="extras" value="Post-processing"> Post-processing</label>
+  </fieldset>
+
   <label for="cf-date">Needed by <small>(optional)</small></label>
   <input id="cf-date" name="needed_by" type="date">
 
@@ -131,6 +141,8 @@ Orders in the Lower Mainland are ready within 2 weeks of approving the quote. Yo
       "Model / photos / sketches: " + (v("model_link") || "attached, or none yet"),
       "Material: " + v("material"),
       "Quantity: " + v("quantity"),
+      "Extras: " + (Array.prototype.filter.call(f.querySelectorAll('input[name="extras"]'), function (c) { return c.checked; })
+        .map(function (c) { return c.value; }).join(", ") || "none"),
       "Needed by: " + (v("needed_by") || "no deadline"),
       "",
       v("details"),
