@@ -46,7 +46,7 @@ Every job gets a quote before I print anything. As a rough guide:
     <tr><th>Material and print time</th><td>Quoted per order, typically around $30/kg of filament</td></tr>
     <tr><th>Design work</th><td>Quoted per job</td></tr>
     <tr><th>Extras and post-processing</th><td>Quoted per job</td></tr>
-    <tr><th>Minimum order</th><td>None for single-colour prints. Multi-colour prints have a minimum of <span class="placeholder">[$X]</span></td></tr>
+    <tr><th>Minimum order</th><td>None for single-colour prints. Multi-colour prints may have a minimum, depending on the product</td></tr>
   </tbody>
 </table>
 
