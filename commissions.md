@@ -12,7 +12,7 @@ for Matt to fill in. Delete the <span class="placeholder"> wrapper once a value 
 
 # 3D Printing Commissions
 
-I take on small 3D printing jobs from my own printer in Vancouver: replacement parts, enclosures, jigs and fixtures, prototypes, cosplay pieces and gifts. Send me a model file, or just a sketch and some measurements, and I'll get back to you with a quote.
+I take on small 3D printing jobs from my own printer in West Vancouver: replacement parts, enclosures, jigs and fixtures, prototypes, cosplay pieces and gifts. Send me a model file, or just a sketch and some measurements, and I'll get back to you with a quote.
 
 ## What I can print
 
@@ -42,22 +42,22 @@ Every job gets a quote before I print anything. As a rough guide:
 <table class="commission-table">
   <tbody>
     <tr><th>Base fee per order</th><td>$10</td></tr>
-    <tr><th>Material and print time</th><td><span class="placeholder">[$X per gram, or $X per hour]</span></td></tr>
+    <tr><th>Material and print time</th><td>Quoted per order, typically around $30/kg of filament</td></tr>
     <tr><th>Design work</th><td>Quoted per job</td></tr>
-    <tr><th>Minimum order</th><td><span class="placeholder">[$X]</span></td></tr>
+    <tr><th>Minimum order</th><td>None for single-colour prints. Multi-colour prints have a minimum of <span class="placeholder">[$X]</span></td></tr>
   </tbody>
 </table>
 
-## Turnaround
+## Turnaround and delivery
 
-Most prints are ready in <span class="placeholder">[X–Y days]</span> after you approve the quote. Large or multi-part jobs can take longer, and I'll tell you up front. Pickup is <span class="placeholder">[at UBC / in Vancouver]</span>, and I can <span class="placeholder">[ship within Canada at cost]</span>.
+Orders in the Lower Mainland are ready within 2 weeks of approving the quote. You can pick up in West Vancouver, or I can deliver.
 
 ## How it works
 
 1. Send a request with the form below.
 2. I reply with a quote, a timeline and any questions about the design.
 3. Once you approve, I print, check the part and send you a photo.
-4. You pay <span class="placeholder">[e-Transfer / cash]</span> on pickup or before shipping.
+4. You pay <span class="placeholder">[e-Transfer / cash]</span> on pickup or delivery.
 
 ## Request a quote
 
