@@ -12,7 +12,7 @@ for Matt to fill in. Delete the <span class="placeholder"> wrapper once a value 
 
 # 3D Printing Commissions
 
-I take on small 3D printing jobs from my own printer in West Vancouver: replacement parts, enclosures, jigs and fixtures, prototypes, cosplay pieces and gifts. Send me a model file, or just a sketch and some measurements, and I'll get back to you with a quote.
+I take on small 3D printing jobs from my own printer in West Vancouver: replacement parts, enclosures, jigs and fixtures, prototypes, cosplay pieces and gifts. Send me a model file, a photo, or just a sketch with some measurements, and I'll get back to you with a quote.
 
 ## What I can print
 
@@ -78,8 +78,9 @@ Orders in the Lower Mainland are ready within 2 weeks of approving the quote. Yo
     </div>
   </div>
 
-  <label for="cf-model">Link to your model <small>(optional: Google Drive, Printables, Thingiverse…)</small></label>
-  <input id="cf-model" name="model_link" type="url" placeholder="https://">
+  <label for="cf-model">Model, photo or sketch <small>(optional)</small></label>
+  <input id="cf-model" name="model_link" type="text"
+    placeholder="Paste a link, or attach files to the email after you press Send">
 
   <div class="form-row-2">
     <div>
@@ -108,8 +109,11 @@ Orders in the Lower Mainland are ready within 2 weeks of approving the quote. Yo
   <p class="form-note">
     {% if formspree != "" %}
     Your request comes straight to me, and I usually reply within <span class="placeholder">[X days]</span>.
+    To send model files, photos or sketches, email them to
+    <a href="mailto:{{ site.author.email }}?subject=3D%20printing%20request">{{ site.author.email }}</a>.
     {% else %}
-    This opens your email app with the request filled in. You can also email me directly at
+    This opens your email app with the request filled in, so you can attach model files, photos or sketches before
+    sending. No model? No problem: a photo or a sketch with measurements is enough. You can also email me directly at
     <a href="mailto:{{ site.author.email }}?subject=3D%20printing%20request">{{ site.author.email }}</a>.
     {% endif %}
   </p>
@@ -124,12 +128,14 @@ Orders in the Lower Mainland are ready within 2 weeks of approving the quote. Yo
     var lines = [
       "Name: " + v("name"),
       "Email: " + v("email"),
-      "Model: " + (v("model_link") || "none yet"),
+      "Model / photos / sketches: " + (v("model_link") || "attached, or none yet"),
       "Material: " + v("material"),
       "Quantity: " + v("quantity"),
       "Needed by: " + (v("needed_by") || "no deadline"),
       "",
-      v("details")
+      v("details"),
+      "",
+      "(Attach any model files, photos or sketches to this email.)"
     ];
     window.location.href = "mailto:" + f.dataset.email +
       "?subject=" + encodeURIComponent("3D printing request from " + v("name")) +
