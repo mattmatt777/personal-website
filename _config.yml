@@ -22,6 +22,13 @@ profile:
   linkedin: https://www.linkedin.com/in/wong-matthias/
   cv: true
 
+# 3D printing commissions page (/commissions/)
+# Leave formspree_id empty and requests open the visitor's email app, addressed to author.email.
+# To receive requests through a form instead, make a free form at https://formspree.io
+# and paste its ID here (the part after /f/ in the form's endpoint, e.g. "xyzabcde").
+commissions:
+  formspree_id: ""
+
 # build settings
 permalink: pretty
 exclude:
