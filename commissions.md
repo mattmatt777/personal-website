@@ -41,7 +41,7 @@ Every job gets a quote before I print anything. As a rough guide:
 
 <table class="commission-table">
   <tbody>
-    <tr><th>Base fee per order</th><td><span class="placeholder">[$X]</span></td></tr>
+    <tr><th>Base fee per order</th><td>$10</td></tr>
     <tr><th>Material and print time</th><td><span class="placeholder">[$X per gram, or $X per hour]</span></td></tr>
     <tr><th>Design work</th><td>Quoted per job</td></tr>
     <tr><th>Minimum order</th><td><span class="placeholder">[$X]</span></td></tr>
