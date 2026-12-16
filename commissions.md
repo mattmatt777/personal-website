@@ -56,8 +56,8 @@ Orders in the Lower Mainland are ready within 2 weeks of approving the quote. Yo
 
 1. Send a request with the form below.
 2. I reply with a quote, a timeline and any questions about the design.
-3. Once you approve, I print, check the part and send you a photo.
-4. You pay <span class="placeholder">[e-Transfer / cash]</span> on pickup or delivery.
+3. Once you approve the design and quote, you pay a deposit by e-Transfer and I start printing.
+4. I check the part and send you a photo, and you pay the balance by e-Transfer on pickup or delivery.
 
 ## Request a quote
 
