@@ -16,8 +16,8 @@ I take on small 3D printing jobs from my own printer in Vancouver: replacement p
 
 ## What I can print
 
-- **Printer:** <span class="placeholder">[printer model]</span>
-- **Build volume:** up to <span class="placeholder">[X × Y × Z mm]</span> in one piece. Larger parts can be split and joined.
+- **Printer:** Bambu Lab A1
+- **Build volume:** up to 256 × 256 × 256 mm in one piece. Larger parts can be split and joined.
 - **Design help:** don't have a model yet? I can CAD simple parts from a sketch, a photo or a broken original for <span class="placeholder">[design rate]</span>.
 
 ## Materials
