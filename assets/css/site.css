@@ -1,0 +1,113 @@
+/* Site additions on top of the cvless theme. Uses the theme's colour variables so light and dark mode both work. */
+
+.header-right,
+.toggle-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1em;
+  font-size: 0.9em;
+}
+
+.site-nav a {
+  color: var(--color-heading);
+  white-space: nowrap;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--color-link);
+}
+
+/* Things Matt still needs to fill in */
+.placeholder {
+  padding: 0.05em 0.3em;
+  border-radius: 0.25em;
+  background-color: var(--color-mark);
+  color: var(--color-text);
+}
+
+.commission-table {
+  width: 100%;
+  margin: 0.5em 0 1em;
+  border-collapse: collapse;
+}
+
+.commission-table th,
+.commission-table td {
+  padding: 0.4em 0.5em 0.4em 0;
+  border-bottom: 0.05em solid var(--color-border);
+  vertical-align: top;
+  text-align: left;
+}
+
+.commission-table th {
+  font-weight: 500;
+}
+
+.commission-form label {
+  display: block;
+  margin: 0.9em 0 0.25em;
+  font-weight: 500;
+}
+
+.commission-form label small {
+  font-weight: 300;
+}
+
+.commission-form input,
+.commission-form select,
+.commission-form textarea {
+  width: 100%;
+  padding: 0.4em 0.6em;
+  border: 0.05em solid var(--color-border);
+  border-radius: 0.25em;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.commission-form input:focus,
+.commission-form select:focus,
+.commission-form textarea:focus {
+  outline: none;
+  border-color: var(--color-link);
+}
+
+.commission-form .form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1em;
+}
+
+@media (max-width: 576px) {
+  .commission-form .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.commission-form button {
+  margin-top: 1.25em;
+  padding: 0.45em 1.4em;
+  border: none;
+  border-radius: 0.25em;
+  background-color: var(--color-link);
+  color: var(--color-background);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.commission-form button:hover,
+.commission-form button:focus {
+  opacity: 0.85;
+}
+
+.form-note {
+  margin-top: 0.75em;
+  font-size: 0.85em;
+  font-weight: 300;
+}

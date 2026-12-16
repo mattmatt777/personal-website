@@ -1,0 +1,138 @@
+---
+layout: page
+title: 3D Printing Commissions
+permalink: /commissions/
+description: Custom 3D printing by Matthias Wong in Vancouver, BC. Send a model or an idea and get a quote.
+---
+
+{% comment %}
+Everything marked with class="placeholder" (the yellow highlights on the page) is
+for Matt to fill in. Delete the <span class="placeholder"> wrapper once a value is real.
+{% endcomment %}
+
+# 3D Printing Commissions
+
+I take on small 3D printing jobs from my own printer in Vancouver: replacement parts, enclosures, jigs and fixtures, prototypes, cosplay pieces and gifts. Send me a model file, or just a sketch and some measurements, and I'll get back to you with a quote.
+
+## What I can print
+
+- **Printer:** <span class="placeholder">[printer model]</span>
+- **Build volume:** up to <span class="placeholder">[X × Y × Z mm]</span> in one piece. Larger parts can be split and joined.
+- **Design help:** don't have a model yet? I can CAD simple parts from a sketch, a photo or a broken original for <span class="placeholder">[design rate]</span>.
+
+## Materials
+
+<table class="commission-table">
+  <thead>
+    <tr><th>Material</th><th>Good for</th><th>Colours</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>PLA</td><td>Display pieces, prototypes, gifts</td><td><span class="placeholder">[colours]</span></td></tr>
+    <tr><td>PETG</td><td>Functional parts, some heat and moisture</td><td><span class="placeholder">[colours]</span></td></tr>
+    <tr><td>TPU</td><td>Flexible parts, grips, bumpers</td><td><span class="placeholder">[colours]</span></td></tr>
+    <tr><td><span class="placeholder">[other material]</span></td><td><span class="placeholder">[use]</span></td><td><span class="placeholder">[colours]</span></td></tr>
+  </tbody>
+</table>
+
+## Pricing
+
+Every job gets a quote before I print anything. As a rough guide:
+
+<table class="commission-table">
+  <tbody>
+    <tr><th>Base fee per order</th><td><span class="placeholder">[$X]</span></td></tr>
+    <tr><th>Material and print time</th><td><span class="placeholder">[$X per gram, or $X per hour]</span></td></tr>
+    <tr><th>Design work</th><td><span class="placeholder">[$X per hour]</span></td></tr>
+    <tr><th>Minimum order</th><td><span class="placeholder">[$X]</span></td></tr>
+  </tbody>
+</table>
+
+## Turnaround
+
+Most prints are ready in <span class="placeholder">[X–Y days]</span> after you approve the quote. Large or multi-part jobs can take longer, and I'll tell you up front. Pickup is <span class="placeholder">[at UBC / in Vancouver]</span>, and I can <span class="placeholder">[ship within Canada at cost]</span>.
+
+## How it works
+
+1. Send a request with the form below.
+2. I reply with a quote, a timeline and any questions about the design.
+3. Once you approve, I print, check the part and send you a photo.
+4. You pay <span class="placeholder">[e-Transfer / cash]</span> on pickup or before shipping.
+
+## Request a quote
+
+{% assign formspree = site.commissions.formspree_id | default: "" | strip %}
+<form class="commission-form" id="commission-form"
+  {% if formspree != "" %}action="https://formspree.io/f/{{ formspree }}" method="POST"{% endif %}
+  data-email="{{ site.author.email }}">
+  <input type="hidden" name="_subject" value="3D printing request">
+
+  <div class="form-row-2">
+    <div>
+      <label for="cf-name">Name</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div>
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required>
+    </div>
+  </div>
+
+  <label for="cf-model">Link to your model <small>(optional: Google Drive, Printables, Thingiverse…)</small></label>
+  <input id="cf-model" name="model_link" type="url" placeholder="https://">
+
+  <div class="form-row-2">
+    <div>
+      <label for="cf-material">Material</label>
+      <select id="cf-material" name="material">
+        <option>Not sure, recommend one</option>
+        <option>PLA</option>
+        <option>PETG</option>
+        <option>TPU</option>
+      </select>
+    </div>
+    <div>
+      <label for="cf-qty">Quantity</label>
+      <input id="cf-qty" name="quantity" type="number" min="1" value="1">
+    </div>
+  </div>
+
+  <label for="cf-date">Needed by <small>(optional)</small></label>
+  <input id="cf-date" name="needed_by" type="date">
+
+  <label for="cf-details">What do you need printed?</label>
+  <textarea id="cf-details" name="details" rows="5" required
+    placeholder="What it's for, rough size, colour, and anything else I should know."></textarea>
+
+  <button type="submit">Send request</button>
+  <p class="form-note">
+    {% if formspree != "" %}
+    Your request comes straight to me, and I usually reply within <span class="placeholder">[X days]</span>.
+    {% else %}
+    This opens your email app with the request filled in. You can also email me directly at
+    <a href="mailto:{{ site.author.email }}?subject=3D%20printing%20request">{{ site.author.email }}</a>.
+    {% endif %}
+  </p>
+</form>
+
+{% if formspree == "" %}
+<script>
+  // No form service configured: turn the form into a pre-filled email.
+  document.getElementById("commission-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, v = function (n) { return (f.elements[n].value || "").trim(); };
+    var lines = [
+      "Name: " + v("name"),
+      "Email: " + v("email"),
+      "Model: " + (v("model_link") || "none yet"),
+      "Material: " + v("material"),
+      "Quantity: " + v("quantity"),
+      "Needed by: " + (v("needed_by") || "no deadline"),
+      "",
+      v("details")
+    ];
+    window.location.href = "mailto:" + f.dataset.email +
+      "?subject=" + encodeURIComponent("3D printing request from " + v("name")) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+  });
+</script>
+{% endif %}

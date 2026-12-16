@@ -42,6 +42,9 @@
       {% if site.author.email %}
       <a class="particles-icon" href="mailto:{{ site.author.email }}">{% include svg/mail.svg %}</a>
       {% endif %}
+      {% if site.commissions %}
+      <a class="particles-icon" href="{{ '/commissions/' | relative_url }}" title="3D printing commissions">{% include svg/cube-circled.svg %}</a>
+      {% endif %}
       {% if site.profile.cv != false %}
       <a class="particles-icon" href="{{ '/cv/' | relative_url }}">{% include svg/cv-circled.svg %}</a>
       {% endif %}

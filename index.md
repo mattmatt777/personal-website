@@ -16,3 +16,5 @@ My work sits where mechanical design meets the wet lab. I CAD and build the equi
 - Most recently, I was an **engineering co-op at BC Cancer's Genome Sciences Centre**, where I designed molds for silicone casting and researched plasma etching for adhesion.
 
 Interested in working together, or want to talk biomanufacturing? Get in touch by [email](mailto:matthias.s.wong@gmail.com) or on [LinkedIn](https://www.linkedin.com/in/wong-matthias/), or [read my full CV](cv).
+
+I also take on [3D printing commissions](commissions), from replacement parts to prototypes.
