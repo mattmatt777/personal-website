@@ -24,16 +24,16 @@ I take on small 3D printing jobs from my own printer in Vancouver: replacement p
 
 <table class="commission-table">
   <thead>
-    <tr><th>Material</th><th>Good for</th></tr>
+    <tr><th>Material</th><th>Good for</th><th>Colours</th></tr>
   </thead>
   <tbody>
-    <tr><td>PLA</td><td>Display pieces, prototypes, gifts</td></tr>
-    <tr><td>PETG</td><td>Functional parts, some heat and moisture</td></tr>
-    <tr><td>TPU (68D Shore D)</td><td>Tough, impact-resistant parts with a little give: bumpers, gaskets, protective covers</td></tr>
+    <tr><td>PLA</td><td>Display pieces, prototypes, gifts</td><td>Black, red, white, blue, green, yellow, purple, orange</td></tr>
+    <tr><td>PETG</td><td>Functional parts, some heat and moisture</td><td>White*</td></tr>
+    <tr><td>TPU (68D Shore D)</td><td>Tough, impact-resistant parts with a little give: bumpers, gaskets, protective covers</td><td>White*</td></tr>
   </tbody>
 </table>
 
-**Colours:** black, red, white, blue, green, yellow, purple and orange, subject to availability.
+Colours are subject to availability. \*Other PETG and TPU colours can be requested but aren't guaranteed.
 
 ## Pricing
 
