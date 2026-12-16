@@ -18,21 +18,22 @@ I take on small 3D printing jobs from my own printer in Vancouver: replacement p
 
 - **Printer:** Bambu Lab A1
 - **Build volume:** up to 256 × 256 × 256 mm in one piece. Larger parts can be split and joined.
-- **Design help:** don't have a model yet? I can CAD simple parts from a sketch, a photo or a broken original for <span class="placeholder">[design rate]</span>.
+- **Design help:** don't have a model yet? I can CAD simple parts from a sketch, a photo or a broken original. Design work is quoted per job.
 
 ## Materials
 
 <table class="commission-table">
   <thead>
-    <tr><th>Material</th><th>Good for</th><th>Colours</th></tr>
+    <tr><th>Material</th><th>Good for</th></tr>
   </thead>
   <tbody>
-    <tr><td>PLA</td><td>Display pieces, prototypes, gifts</td><td><span class="placeholder">[colours]</span></td></tr>
-    <tr><td>PETG</td><td>Functional parts, some heat and moisture</td><td><span class="placeholder">[colours]</span></td></tr>
-    <tr><td>TPU</td><td>Flexible parts, grips, bumpers</td><td><span class="placeholder">[colours]</span></td></tr>
-    <tr><td><span class="placeholder">[other material]</span></td><td><span class="placeholder">[use]</span></td><td><span class="placeholder">[colours]</span></td></tr>
+    <tr><td>PLA</td><td>Display pieces, prototypes, gifts</td></tr>
+    <tr><td>PETG</td><td>Functional parts, some heat and moisture</td></tr>
+    <tr><td>TPU (68D Shore D)</td><td>Tough, impact-resistant parts with a little give: bumpers, gaskets, protective covers</td></tr>
   </tbody>
 </table>
+
+**Colours:** black, red, white, blue, green, yellow, purple and orange, subject to availability.
 
 ## Pricing
 
@@ -42,7 +43,7 @@ Every job gets a quote before I print anything. As a rough guide:
   <tbody>
     <tr><th>Base fee per order</th><td><span class="placeholder">[$X]</span></td></tr>
     <tr><th>Material and print time</th><td><span class="placeholder">[$X per gram, or $X per hour]</span></td></tr>
-    <tr><th>Design work</th><td><span class="placeholder">[$X per hour]</span></td></tr>
+    <tr><th>Design work</th><td>Quoted per job</td></tr>
     <tr><th>Minimum order</th><td><span class="placeholder">[$X]</span></td></tr>
   </tbody>
 </table>
