@@ -202,6 +202,14 @@
     return net;
   }
 
+  // Hi-Lo count value: 2-6 are +1, 7-9 are 0, tens and aces are -1.
+  function hiLo(rank) {
+    var v = cardValue(rank);
+    if (v >= 2 && v <= 6) return 1;
+    if (v === 1 || v === 10) return -1;
+    return 0;
+  }
+
   // Seedable RNG so a simulation can be repeated.
   function mulberry32(seed) {
     return function () {
@@ -222,7 +230,8 @@
     STRATEGIES: STRATEGIES,
     dealerShouldHit: dealerShouldHit,
     playRound: playRound,
-    mulberry32: mulberry32
+    mulberry32: mulberry32,
+    hiLo: hiLo
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -369,6 +378,8 @@
       b.disabled = table.inRound;
     });
 
+    renderCount();
+
     var hint = $("bj-hint");
     if (canAct && $("bj-show-hint").checked) {
       var move = basicStrategy(ranks(h.cards), table.dealer[0].rank, {
@@ -380,6 +391,29 @@
     } else {
       hint.textContent = "";
     }
+  }
+
+  // Running count of every card seen in this shoe. The dealer's hole card
+  // only counts once it is turned over.
+  function renderCount() {
+    var box = $("bj-count");
+    if (!$("bj-show-count").checked || !table.shoe) {
+      box.hidden = true;
+      return;
+    }
+    var shoe = table.shoe;
+    var rc = 0;
+    for (var i = 0; i < shoe.pos; i++) rc += hiLo(shoe.cards[i]);
+    if (table.inRound && table.dealer[1]) rc -= hiLo(table.dealer[1].rank);
+    var decksLeft = (shoe.cards.length - shoe.pos) / 52;
+    var tc = rc / Math.max(decksLeft, 0.25);
+    box.hidden = false;
+    box.textContent =
+      "Running count " + signed(rc) + " · true count " + signed(Math.round(tc * 10) / 10) + " · " + decksLeft.toFixed(1) + " decks left";
+  }
+
+  function signed(n) {
+    return n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "0";
   }
 
   function deal() {
@@ -545,6 +579,7 @@
     $("bj-double").addEventListener("click", doubleDown);
     $("bj-split").addEventListener("click", split);
     $("bj-show-hint").addEventListener("change", render);
+    $("bj-show-count").addEventListener("change", render);
     $("bj-reset").addEventListener("click", function () {
       if (table.inRound) return;
       table.bankroll = 1000;
@@ -875,6 +910,96 @@
     }
   }
 
+  // ---------- count practice ----------
+
+  var drill = { cards: [], shown: 0, timer: null, right: 0, total: 0, phase: "idle" };
+
+  function drillStart() {
+    clearTimeout(drill.timer);
+    var n = parseInt($("bj-drill-cards").value, 10);
+    var shoe = new Shoe(1, 1); // one shuffled deck, so a full deck counts back to 0
+    drill.cards = [];
+    var suitsUsed = {};
+    for (var i = 0; i < n; i++) {
+      var rank = shoe.draw();
+      suitsUsed[rank] = (suitsUsed[rank] || 0) + 1; // each rank gets each suit once, like a real deck
+      drill.cards.push({ rank: rank, suit: SUITS[suitsUsed[rank] - 1] });
+    }
+    drill.shown = 0;
+    drill.phase = "showing";
+    $("bj-drill-answer").hidden = true;
+    $("bj-drill-result").textContent = "";
+    $("bj-drill-breakdown").hidden = true;
+    $("bj-drill-start").textContent = "Restart";
+    drillStep();
+  }
+
+  function drillStep() {
+    var per = parseInt($("bj-drill-per").value, 10);
+    var ms = parseInt($("bj-drill-speed").value, 10);
+    var box = $("bj-drill-cards-shown");
+    box.innerHTML = "";
+    if (drill.shown >= drill.cards.length) {
+      drill.phase = "answer";
+      $("bj-drill-progress").textContent = "Done. What's the running count?";
+      $("bj-drill-answer").hidden = false;
+      $("bj-drill-guess").value = "";
+      $("bj-drill-guess").focus();
+      return;
+    }
+    var batch = drill.cards.slice(drill.shown, drill.shown + per);
+    batch.forEach(function (c) {
+      box.appendChild(cardEl(c, false));
+    });
+    drill.shown += batch.length;
+    $("bj-drill-progress").textContent = "Card " + drill.shown + " of " + drill.cards.length;
+    drill.timer = setTimeout(drillStep, ms * batch.length);
+  }
+
+  function drillCheck(e) {
+    e.preventDefault();
+    if (drill.phase !== "answer") return;
+    var raw = $("bj-drill-guess").value.trim().replace("−", "-").replace("+", "");
+    if (raw === "" || isNaN(parseInt(raw, 10))) {
+      $("bj-drill-result").textContent = "Type a number, like 3 or -2.";
+      return;
+    }
+    var guess = parseInt(raw, 10);
+    var answer = 0;
+    drill.cards.forEach(function (c) {
+      answer += hiLo(c.rank);
+    });
+    drill.total++;
+    if (guess === answer) drill.right++;
+    drill.phase = "checked";
+    $("bj-drill-result").textContent =
+      (guess === answer ? "Correct! The count is " + signed(answer) + "." : "Not quite. The count is " + signed(answer) + ", and you said " + signed(guess) + ".") +
+      " Score: " + drill.right + " of " + drill.total + ".";
+
+    var list = $("bj-drill-list");
+    list.innerHTML = "";
+    var rc = 0;
+    drill.cards.forEach(function (c) {
+      rc += hiLo(c.rank);
+      var item = document.createElement("span");
+      item.className = "bj-drill-item";
+      item.appendChild(cardEl(c, false));
+      var v = document.createElement("small");
+      v.textContent = signed(hiLo(c.rank)) + " → " + signed(rc);
+      item.appendChild(v);
+      list.appendChild(item);
+    });
+    $("bj-drill-breakdown").hidden = false;
+    $("bj-drill-breakdown").open = guess !== answer;
+    $("bj-drill-progress").textContent = "";
+    $("bj-drill-start").textContent = "Next round";
+  }
+
+  function setupDrill() {
+    $("bj-drill-start").addEventListener("click", drillStart);
+    $("bj-drill-answer").addEventListener("submit", drillCheck);
+  }
+
   function setupSimulator() {
     $("bj-sim-run").addEventListener("click", runSimulation);
     var canvas = $("bj-chart");
@@ -904,5 +1029,6 @@
     if (!$("bj-table")) return;
     setupTable();
     setupSimulator();
+    setupDrill();
   });
 })(this);

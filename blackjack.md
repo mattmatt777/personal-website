@@ -7,7 +7,7 @@ description: Play blackjack with basic strategy hints, or simulate thousands of 
 
 # Blackjack Simulator
 
-Play a few hands against the dealer, or let the simulator play thousands of them to see how much each strategy really costs you. No real money involved.
+Play a few hands against the dealer, practise counting cards, or let the simulator play thousands of hands to see how much each strategy really costs you. No real money involved.
 
 <div class="bj-rules">
   <label>Decks
@@ -36,6 +36,7 @@ Play a few hands against the dealer, or let the simulator play thousands of them
   </div>
   <p id="bj-message" class="bj-message" aria-live="polite"></p>
   <p id="bj-hint" class="bj-hint" aria-live="polite"></p>
+  <p id="bj-count" class="bj-hint" hidden></p>
 
   <div class="bj-actions">
     <button id="bj-hit" type="button">Hit</button>
@@ -56,10 +57,66 @@ Play a few hands against the dealer, or let the simulator play thousands of them
   </div>
 
   <div class="bj-footer">
-    <label class="bj-check"><input type="checkbox" id="bj-show-hint" checked> Show basic strategy hint</label>
+    <span class="bj-toggles">
+      <label class="bj-check"><input type="checkbox" id="bj-show-hint" checked> Show basic strategy hint</label>
+      <label class="bj-check"><input type="checkbox" id="bj-show-count"> Show the count</label>
+    </span>
     <button id="bj-reset" class="bj-link" type="button">Reset bankroll</button>
   </div>
   <p class="bj-note bj-keys">Keyboard: D deal, H hit, S stand, X double, P split.</p>
+</div>
+
+## Count practice
+
+Card counters keep a running tally of the cards they've seen, because a shoe with lots of tens and aces left favours the player. This drill uses the Hi-Lo count, the most common system:
+
+- **2 to 6:** add 1
+- **7 to 9:** no change
+- **10, J, Q, K and A:** subtract 1
+
+Cards flash one batch at a time. When they stop, type the running count. A full deck always counts back to 0, which makes it a good self-check. At the table, divide the running count by the decks left to get the true count. Tick "Show the count" above to check yourself while you play.
+
+<div class="bj-rules">
+  <label>Cards
+    <select id="bj-drill-cards">
+      <option value="10">10</option>
+      <option value="20" selected>20</option>
+      <option value="52">A full deck</option>
+    </select>
+  </label>
+  <label>At a time
+    <select id="bj-drill-per">
+      <option value="1" selected>1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+    </select>
+  </label>
+  <label>Speed
+    <select id="bj-drill-speed">
+      <option value="1500">Slow</option>
+      <option value="900" selected>Medium</option>
+      <option value="500">Fast</option>
+      <option value="300">Very fast</option>
+    </select>
+  </label>
+</div>
+
+<div class="bj-table bj-drill">
+  <div id="bj-drill-cards-shown" class="bj-cards bj-drill-cards"></div>
+  <p id="bj-drill-progress" class="bj-hint" aria-live="polite">Press Start when you're ready.</p>
+  <form id="bj-drill-answer" class="bj-drill-answer" hidden>
+    <label for="bj-drill-guess">Running count</label>
+    <input id="bj-drill-guess" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 3 or -2">
+    <button type="submit" class="bj-primary">Check</button>
+  </form>
+  <p id="bj-drill-result" class="bj-message" aria-live="polite"></p>
+  <details id="bj-drill-breakdown" class="bj-drill-breakdown" hidden>
+    <summary>Card by card</summary>
+    <div id="bj-drill-list" class="bj-drill-list"></div>
+  </details>
+  <div class="bj-actions">
+    <button id="bj-drill-start" class="bj-primary" type="button">Start</button>
+  </div>
 </div>
 
 ## Simulate

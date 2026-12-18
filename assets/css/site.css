@@ -400,3 +400,92 @@ html[data-theme="dark"] {
   color: var(--color-text);
   font-weight: 300;
 }
+
+.bj-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1.25em;
+}
+
+.bj-drill-cards {
+  justify-content: center;
+  min-height: 4.6em;
+}
+
+.bj-drill .bj-card {
+  width: 3.4em;
+  height: 4.6em;
+  font-size: 1.2em;
+}
+
+.bj-drill-list .bj-card {
+  width: 2.4em;
+  height: 3.3em;
+  font-size: 0.9em;
+}
+
+.bj-drill .bj-hint {
+  text-align: center;
+}
+
+.bj-drill-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+
+.bj-drill-answer label {
+  font-weight: 500;
+}
+
+.bj-drill-answer input {
+  width: 7em;
+  padding: 0.35em 0.5em;
+  border: 0.05em solid var(--color-border);
+  border-radius: 0.25em;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.bj-drill .bj-message {
+  text-align: center;
+}
+
+.bj-drill .bj-actions {
+  justify-content: center;
+}
+
+.bj-drill-breakdown {
+  margin-bottom: 0.75em;
+}
+
+.bj-drill-breakdown summary {
+  color: var(--color-link);
+  cursor: pointer;
+}
+
+.bj-drill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.5em;
+}
+
+.bj-drill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+}
+
+.bj-drill-item small {
+  color: var(--bj-muted);
+  white-space: nowrap;
+}
+
+.bj-drill-answer[hidden] {
+  display: none;
+}
