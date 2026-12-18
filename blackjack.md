@@ -19,8 +19,9 @@ Play a few hands against the dealer, or let the simulator play thousands of them
     </select>
   </label>
   <label class="bj-check"><input type="checkbox" id="bj-h17"> Dealer hits soft 17</label>
+  <label class="bj-check"><input type="checkbox" id="bj-rsa"> Resplit aces</label>
 </div>
-<p class="bj-note">Blackjack pays 3:2. Double on any two cards, including after a split. Split up to four hands; split aces get one card each. The dealer checks for blackjack. No insurance or surrender.</p>
+<p class="bj-note">Blackjack pays 3:2. Double on any two cards, including after a split. The dealer stands on 17 unless "Dealer hits soft 17" is ticked. Split up to four hands. Split aces get one card each and can't be split again unless "Resplit aces" is ticked. The dealer checks for blackjack. No insurance or surrender.</p>
 
 ## Play
 

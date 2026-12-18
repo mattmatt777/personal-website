@@ -138,7 +138,7 @@
   }
 
   // Plays one round to the end with a strategy. Returns the net result in bet units.
-  // rules: { h17, maxHands }
+  // rules: { h17, rsa (resplit aces), maxHands }
   function playRound(shoe, strategy, rules) {
     var maxHands = rules.maxHands || 4;
     var player = [shoe.draw()];
@@ -155,7 +155,9 @@
       var h = hands[i];
       while (!h.done) {
         if (h.cards.length === 1) h.cards.push(shoe.draw()); // second card after a split
-        if (h.splitAces || handTotal(h.cards).total >= 21) {
+        var acePair = h.cards.length === 2 && h.cards[0] === 1 && h.cards[1] === 1;
+        var resplitAces = h.splitAces && acePair && rules.rsa && hands.length < maxHands;
+        if ((h.splitAces && !resplitAces) || handTotal(h.cards).total >= 21) {
           h.done = true;
           break;
         }
@@ -163,7 +165,7 @@
           h.cards.length === 2 &&
           cardValue(h.cards[0]) === cardValue(h.cards[1]) &&
           hands.length < maxHands &&
-          !(h.fromSplit && h.cards[0] === 1);
+          !(h.splitAces && !rules.rsa);
         var move = strategy(h.cards, dealer[0], { canDouble: h.cards.length === 2, canSplit: canSplit, h17: rules.h17 });
         if (move === "P" && canSplit) {
           var aces = h.cards[0] === 1;
@@ -228,6 +230,7 @@
     return;
   }
   if (typeof document === "undefined") return;
+  root.Blackjack = engine;
 
   // ---------- shared UI helpers ----------
 
@@ -248,6 +251,7 @@
     return {
       decks: parseInt($("bj-decks").value, 10),
       h17: $("bj-h17").checked,
+      rsa: $("bj-rsa").checked,
       maxHands: 4
     };
   }
@@ -346,16 +350,18 @@
 
     var h = table.hands[table.active];
     var canAct = table.inRound && h;
-    var canDouble = canAct && h.cards.length === 2 && table.bankroll >= h.bet;
+    var onSplitAce = canAct && h.splitAces; // only split again or stand
+    var canDouble = canAct && !onSplitAce && h.cards.length === 2 && table.bankroll >= h.bet;
     var canSplit =
       canAct &&
       h.cards.length === 2 &&
       cardValue(h.cards[0].rank) === cardValue(h.cards[1].rank) &&
       table.hands.length < 4 &&
+      (!h.splitAces || rules().rsa) &&
       table.bankroll >= h.bet;
 
     $("bj-deal").disabled = table.inRound || table.bankroll < table.bet;
-    $("bj-hit").disabled = !canAct;
+    $("bj-hit").disabled = !canAct || onSplitAce;
     $("bj-stand").disabled = !canAct;
     $("bj-double").disabled = !canDouble;
     $("bj-split").disabled = !canSplit;
@@ -404,13 +410,26 @@
     return table.hands[table.active];
   }
 
+  // A split ace normally gets one card and is finished. With resplit aces on,
+  // a split ace that draws another ace can be split again (or stood on).
+  function canResplitAces(h) {
+    return (
+      h.splitAces &&
+      rules().rsa &&
+      h.cards.length === 2 &&
+      h.cards[0].rank === 1 &&
+      h.cards[1].rank === 1 &&
+      table.hands.length < 4
+    );
+  }
+
   function nextHand() {
     table.active++;
     while (table.active < table.hands.length) {
       var h = currentHand();
       if (h.cards.length === 1) h.cards.push(drawCard());
       var t = handTotal(ranks(h.cards)).total;
-      if (h.splitAces || t >= 21) {
+      if ((h.splitAces && !canResplitAces(h)) || t >= 21) {
         table.active++;
         continue;
       }
@@ -448,7 +467,7 @@
     h.fromSplit = true;
     table.hands.splice(table.active + 1, 0, other);
     h.cards.push(drawCard());
-    if (aces || handTotal(ranks(h.cards)).total >= 21) nextHand();
+    if ((aces && !canResplitAces(h)) || handTotal(ranks(h.cards)).total >= 21) nextHand();
     else render();
   }
 
