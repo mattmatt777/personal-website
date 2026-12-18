@@ -38,6 +38,7 @@ exclude:
   - Gemfile.lock
   - _config.dev.yml
   - vendor/
+  - functions/
 
 plugins:
   - jekyll-remote-theme
