@@ -22,6 +22,19 @@
   color: var(--color-link);
 }
 
+/* With four nav links, put the nav on its own row under the name on phones. */
+@media (max-width: 576px) {
+  header {
+    flex-wrap: wrap;
+    row-gap: 0.6em;
+  }
+
+  header .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
 /* Things Matt still needs to fill in */
 .placeholder {
   padding: 0.05em 0.3em;
