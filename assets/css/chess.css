@@ -208,3 +208,11 @@
   font-variant-numeric: tabular-nums;
   white-space: pre;
 }
+
+.chess-warning {
+  padding: 0.5em 0.8em;
+  border-left: 0.25em solid #f08c00;
+  border-radius: 0.25em;
+  background-color: var(--color-mark);
+  color: var(--color-text);
+}

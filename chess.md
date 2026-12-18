@@ -11,6 +11,8 @@ description: Play a game of chess in your browser against the computer or a frie
 
 Play against the computer, or pass the device back and forth with a friend. Tap a piece to see where it can go, then tap a square to move.
 
+<p class="chess-warning" role="note"><strong>Warning:</strong> the chess bot is really strong. Good luck.</p>
+
 <div id="chess-game" class="chess">
   <div class="chess-controls">
     <label>Opponent
