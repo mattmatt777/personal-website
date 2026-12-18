@@ -1,0 +1,210 @@
+/* Chess page (/chess/). Uses the theme's colour variables so light and dark mode both work. */
+
+.chess-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em 1.25em;
+  margin: 1em 0 0.5em;
+}
+
+.chess-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.chess-controls select {
+  padding: 0.3em 0.5em;
+  border: 0.05em solid var(--color-border);
+  border-radius: 0.25em;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.chess-controls select:disabled {
+  opacity: 0.5;
+}
+
+.chess-status {
+  min-height: 1.5em;
+  margin: 0.5em 0;
+  font-weight: 500;
+}
+
+.chess-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 32em;
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 0.15em solid var(--color-border);
+  border-radius: 0.25em;
+  overflow: hidden;
+  user-select: none;
+}
+
+.chess-sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  aspect-ratio: 1 / 1;
+  font-size: clamp(1.4rem, 8vw, 2.6rem);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chess-sq.light { background-color: #eeeed2; }
+.chess-sq.dark { background-color: #769656; }
+.chess-sq.last.light { background-color: #f6f669; }
+.chess-sq.last.dark { background-color: #baca2b; }
+.chess-sq.selected { box-shadow: inset 0 0 0 0.2em #1c7ed6; }
+.chess-sq.check { background-image: radial-gradient(circle, #ff6b6b 25%, rgba(255, 107, 107, 0) 75%); }
+
+.chess-sq.target::after {
+  content: "";
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+.chess-sq.capture::after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border: 0.22em solid rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+}
+
+.chess-sq:focus-visible {
+  outline: 0.15em solid #1c7ed6;
+  outline-offset: -0.15em;
+}
+
+.chess-sq .piece {
+  position: relative;
+  z-index: 1;
+}
+
+/* Every piece uses the solid glyph, coloured with CSS, so both sides look the same weight. */
+.chess-sq .piece.white {
+  color: #fff;
+  text-shadow: 0 0 0.06em #000, 0 0 0.06em #000, 0 0 0.06em #000;
+}
+
+.chess-sq .piece.black {
+  color: #222;
+  text-shadow: 0 0 0.04em #fff;
+}
+
+.chess-sq[data-rank]::before,
+.chess-sq[data-file]::before {
+  position: absolute;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.chess-sq[data-rank]::before {
+  content: attr(data-rank);
+  top: 0.2em;
+  left: 0.25em;
+}
+
+.chess-sq[data-file]:not([data-rank])::before {
+  content: attr(data-file);
+  right: 0.25em;
+  bottom: 0.15em;
+}
+
+/* a1 gets both labels */
+.chess-sq[data-rank][data-file]::before {
+  content: attr(data-rank) "\A" attr(data-file);
+  white-space: pre;
+}
+
+.chess-promo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  gap: 0.25em;
+  padding: 0.4em;
+  border: 0.05em solid var(--color-border);
+  border-radius: 0.4em;
+  background-color: var(--color-background);
+  box-shadow: 0 0.3em 1em rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.chess-promo[hidden] {
+  display: none;
+}
+
+.chess-promo button {
+  width: 2.2em;
+  height: 2.2em;
+  padding: 0;
+  border: 0.05em solid var(--color-border);
+  border-radius: 0.25em;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chess-promo .chess-promo-cancel {
+  font-size: 1rem;
+}
+
+.chess-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin: 1em 0;
+}
+
+.chess-buttons button {
+  padding: 0.4em 1.1em;
+  border: 0.05em solid var(--color-link);
+  border-radius: 0.25em;
+  background-color: transparent;
+  color: var(--color-link);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chess-buttons button:first-child {
+  background-color: var(--color-link);
+  color: var(--color-background);
+}
+
+.chess-buttons button:hover,
+.chess-buttons button:focus {
+  opacity: 0.85;
+}
+
+.chess-moves {
+  max-height: 12em;
+  overflow-y: auto;
+  padding-left: 2em;
+  columns: 2;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
