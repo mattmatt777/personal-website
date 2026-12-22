@@ -12,8 +12,6 @@ for Matt to fill in. Delete the <span class="placeholder"> wrapper once a value 
 
 # 3D Printing Commissions
 
-I take on small 3D printing jobs from my own printer in West Vancouver: replacement parts, enclosures, jigs and fixtures, prototypes, cosplay pieces and gifts. Send me a model file, a photo, or just a sketch with some measurements, and I'll get back to you with a quote.
-
 ## What I can print
 
 - **Printer:** Bambu Lab A1
