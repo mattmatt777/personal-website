@@ -52,7 +52,7 @@ Every job gets a quote before I print anything. As a rough guide:
 
 ## Turnaround and delivery
 
-Orders in the Lower Mainland are ready within 2 weeks of approving the quote. You can pick up in West Vancouver, or I can deliver.
+Orders in the Lower Mainland are ready within 2 weeks of approving the quote. You can pick up in West Vancouver, or I can deliver at extra cost.
 
 ## How it works
 
@@ -116,17 +116,22 @@ Orders in the Lower Mainland are ready within 2 weeks of approving the quote. Yo
     placeholder="What it's for, rough size, colour, and anything else I should know."></textarea>
 
   <button type="submit">Send request</button>
+  {% if formspree != "" %}
   <p class="form-note">
-    {% if formspree != "" %}
     Your request comes straight to me, and I usually reply within <span class="placeholder">[X days]</span>.
     To send model files, photos or sketches, email them to
     <a href="mailto:{{ site.author.email }}?subject=3D%20printing%20request">{{ site.author.email }}</a>.
-    {% else %}
-    This opens your email app with the request filled in, so you can attach model files, photos or sketches before
-    sending. No model? No problem: a photo or a sketch with measurements is enough. You can also email me directly at
-    <a href="mailto:{{ site.author.email }}?subject=3D%20printing%20request">{{ site.author.email }}</a>.
-    {% endif %}
   </p>
+  {% else %}
+  <p class="form-note">
+    This opens your email app with the request filled in, so you can attach model files, photos or sketches before
+    sending.
+  </p>
+  <p class="form-note">
+    No model? No problem: a photo or a sketch with measurements is enough. You can also email me directly at
+    <a href="mailto:{{ site.author.email }}?subject=3D%20printing%20request">{{ site.author.email }}</a>.
+  </p>
+  {% endif %}
 </form>
 
 {% if formspree == "" %}
