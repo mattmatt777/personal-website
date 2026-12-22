@@ -92,7 +92,7 @@ Fluorescent microscopy, mammalian cells, transfection
 ## Leadership and service
 
 ### Undergraduate Biomedical Robotics Engineering Competition
-Vice President of Operations · Vancouver, BC · Dec 2025 – 2026
+Vice President of Operations · Vancouver, BC · Dec 2025 – Dec 2026
 
 * Organized competition logistics and events, and coordinated sponsorships and participant outreach.
 
