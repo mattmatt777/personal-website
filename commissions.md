@@ -32,7 +32,7 @@ for Matt to fill in. Delete the <span class="placeholder"> wrapper once a value 
   </tbody>
 </table>
 
-Colours are subject to availability. \*Other PETG and TPU colours can be requested but aren't guaranteed.
+<p class="fine-print">Colours are subject to availability. *Other PETG and TPU colours can be requested but aren’t guaranteed.</p>
 
 ## Pricing
 
