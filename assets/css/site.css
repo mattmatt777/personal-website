@@ -7,31 +7,143 @@
   gap: 1.25em;
 }
 
-.site-nav {
+/* Sidebar menu (_includes/sidebar.html).
+   Wide screens: always shown on the left. Narrower screens: a menu button opens it as a drawer. */
+:root {
+  --sidebar-width: 13rem;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1001;
+  width: var(--sidebar-width);
+  max-width: 80vw;
+  padding: 1.25rem 1rem;
+  overflow-y: auto;
+  border-right: 0.05em solid var(--color-border);
+  background-color: var(--color-background);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.sidebar-is-open .sidebar {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.2s ease;
+  box-shadow: 0 0 1.5rem rgba(0, 0, 0, 0.25);
+}
+
+.sidebar-top {
   display: flex;
-  gap: 1em;
-  font-size: 0.9em;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
 }
 
-.site-nav a {
+.sidebar-name {
   color: var(--color-heading);
-  white-space: nowrap;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
-.site-nav a[aria-current="page"] {
+.sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar li a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.35rem;
+  color: var(--color-heading);
+}
+
+.sidebar li a:hover,
+.sidebar li a:focus {
+  background-color: var(--color-mark);
+  text-decoration: none;
+}
+
+.sidebar li a[aria-current="page"] {
   color: var(--color-link);
+  font-weight: 500;
+  box-shadow: inset 0.2rem 0 0 var(--color-link);
 }
 
-/* With four nav links, put the nav on its own row under the name on phones. */
-@media (max-width: 576px) {
-  header {
-    flex-wrap: wrap;
-    row-gap: 0.6em;
+.sidebar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0.05em solid var(--color-border);
+  border-radius: 0.5rem;
+  background-color: var(--color-background);
+  color: var(--color-heading);
+  cursor: pointer;
+}
+
+#sidebar-open {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+}
+
+.sidebar-close {
+  flex-shrink: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: none;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+/* Keep page headers clear of the menu button. */
+header,
+.toggle-bar {
+  padding-left: 3.25rem;
+}
+
+@media (min-width: 1200px) {
+  .sidebar,
+  .sidebar-is-open .sidebar {
+    transform: none;
+    visibility: visible;
+    transition: none;
+    box-shadow: none;
   }
 
-  header .header-right {
-    width: 100%;
-    justify-content: space-between;
+  #sidebar-open,
+  .sidebar-close,
+  .sidebar-backdrop {
+    display: none !important;
+  }
+
+  body {
+    padding-left: var(--sidebar-width);
+  }
+
+  /* Centre the home banner text in the space beside the sidebar. */
+  #particles-js {
+    position: relative;
+  }
+
+  header,
+  .toggle-bar {
+    padding-left: 0;
   }
 }
 
