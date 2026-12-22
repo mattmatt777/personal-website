@@ -48,9 +48,9 @@ Every job gets a quote before I print anything. As a rough guide:
   </tbody>
 </table>
 
-## Turnaround and delivery
+## Pickup and delivery
 
-Orders in the Lower Mainland are ready within 2 weeks of approving the quote. You can pick up in West Vancouver, or I can deliver at extra cost.
+You can pick up in West Vancouver, or I can deliver at extra cost.
 
 ## How it works
 
@@ -108,6 +108,16 @@ Orders in the Lower Mainland are ready within 2 weeks of approving the quote. Yo
 
   <label for="cf-date">Needed by <small>(optional)</small></label>
   <input id="cf-date" name="needed_by" type="date">
+  <p class="fine-print">Dates start 2 weeks from today. Need it sooner? Quicker turnaround is possible at an additional cost to expedite. Mention it in the details below.</p>
+  <script>
+    // Earliest selectable date: 14 days from today, in the visitor's local time.
+    (function () {
+      var d = new Date();
+      d.setDate(d.getDate() + 14);
+      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      document.getElementById("cf-date").min = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    })();
+  </script>
 
   <label for="cf-details">What do you need printed?</label>
   <textarea id="cf-details" name="details" rows="5" required
