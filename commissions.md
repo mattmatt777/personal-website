@@ -48,10 +48,6 @@ Every job gets a quote before I print anything. As a rough guide:
   </tbody>
 </table>
 
-## Pickup and delivery
-
-You can pick up in West Vancouver, or I can deliver at extra cost.
-
 ## How it works
 
 1. Send a request with the form below.
