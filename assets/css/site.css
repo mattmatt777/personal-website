@@ -614,3 +614,8 @@ html[data-theme="dark"] {
 .bj-drill-answer[hidden] {
   display: none;
 }
+
+.fine-print {
+  font-size: 0.75em;
+  font-weight: 300;
+}

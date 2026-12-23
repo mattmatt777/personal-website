@@ -12,8 +12,6 @@ for Matt to fill in. Delete the <span class="placeholder"> wrapper once a value 
 
 # 3D Printing Commissions
 
-I take on small 3D printing jobs from my own printer in West Vancouver: replacement parts, enclosures, jigs and fixtures, prototypes, cosplay pieces and gifts. Send me a model file, a photo, or just a sketch with some measurements, and I'll get back to you with a quote.
-
 ## What I can print
 
 - **Printer:** Bambu Lab A1
@@ -34,7 +32,7 @@ I take on small 3D printing jobs from my own printer in West Vancouver: replacem
   </tbody>
 </table>
 
-Colours are subject to availability. \*Other PETG and TPU colours can be requested but aren't guaranteed.
+<p class="fine-print">Colours are subject to availability. *Other PETG and TPU colours can be requested but aren’t guaranteed.</p>
 
 ## Pricing
 
@@ -50,16 +48,12 @@ Every job gets a quote before I print anything. As a rough guide:
   </tbody>
 </table>
 
-## Turnaround and delivery
-
-Orders in the Lower Mainland are ready within 2 weeks of approving the quote. You can pick up in West Vancouver, or I can deliver.
-
 ## How it works
 
 1. Send a request with the form below.
 2. I reply with a quote, a timeline and any questions about the design.
 3. Once you approve the design and quote, you pay a deposit by e-Transfer and I start printing.
-4. I check the part and send you a photo, and you pay the balance by e-Transfer on pickup or delivery.
+4. I check the part and send you a photo, and you pay the balance by e-Transfer.
 
 ## Request a quote
 
@@ -110,23 +104,38 @@ Orders in the Lower Mainland are ready within 2 weeks of approving the quote. Yo
 
   <label for="cf-date">Needed by <small>(optional)</small></label>
   <input id="cf-date" name="needed_by" type="date">
+  <p class="fine-print">Dates start 2 weeks from today. Need it sooner? Quicker turnaround is possible at an additional cost to expedite. Mention it in the details below.</p>
+  <script>
+    // Earliest selectable date: 14 days from today, in the visitor's local time.
+    (function () {
+      var d = new Date();
+      d.setDate(d.getDate() + 14);
+      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      document.getElementById("cf-date").min = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    })();
+  </script>
 
   <label for="cf-details">What do you need printed?</label>
   <textarea id="cf-details" name="details" rows="5" required
     placeholder="What it's for, rough size, colour, and anything else I should know."></textarea>
 
   <button type="submit">Send request</button>
+  {% if formspree != "" %}
   <p class="form-note">
-    {% if formspree != "" %}
     Your request comes straight to me, and I usually reply within <span class="placeholder">[X days]</span>.
     To send model files, photos or sketches, email them to
     <a href="mailto:{{ site.author.email }}?subject=3D%20printing%20request">{{ site.author.email }}</a>.
-    {% else %}
-    This opens your email app with the request filled in, so you can attach model files, photos or sketches before
-    sending. No model? No problem: a photo or a sketch with measurements is enough. You can also email me directly at
-    <a href="mailto:{{ site.author.email }}?subject=3D%20printing%20request">{{ site.author.email }}</a>.
-    {% endif %}
   </p>
+  {% else %}
+  <p class="form-note">
+    This opens your email app with the request filled in, so you can attach model files, photos or sketches before
+    sending.
+  </p>
+  <p class="form-note">
+    No model? No problem: a photo or a sketch with measurements is enough. You can also email me directly at
+    <a href="mailto:{{ site.author.email }}?subject=3D%20printing%20request">{{ site.author.email }}</a>.
+  </p>
+  {% endif %}
 </form>
 
 {% if formspree == "" %}
