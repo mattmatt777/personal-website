@@ -1,0 +1,4 @@
+# CAD portfolio (/cad/). One entry per project, shown in this order.
+# model: a .glb file in assets/models/ (export STL or STEP from SolidWorks, then convert to GLB).
+# Optional: color (any CSS colour, used when the model has no material of its own),
+#           orbit (model-viewer camera-orbit, e.g. "35deg 65deg auto").
