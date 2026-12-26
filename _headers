@@ -1,0 +1,13 @@
+# Cloudflare Pages response headers (copied into _site by the "include" list in _config.yml).
+# Paths must not overlap: Pages joins the values of every rule that matches a path.
+
+# Font files never change in place (a new subset gets a new file name), so browsers can keep them for a year.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# CSS and JS keep their names when edited, so cache them briefly and refresh in the background.
+/assets/css/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/assets/js/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400

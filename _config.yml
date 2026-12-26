@@ -31,6 +31,8 @@ commissions:
 
 # build settings
 permalink: pretty
+include:
+  - _headers
 exclude:
   - LICENSE
   - README.md
