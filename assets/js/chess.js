@@ -335,6 +335,7 @@
   var boardEl = root.querySelector(".chess-board");
   var statusEl = root.querySelector(".chess-status");
   var movesEl = root.querySelector(".chess-moves");
+  var noMovesEl = root.querySelector(".chess-no-moves");
   var modeEl = root.querySelector("#chess-mode");
   var colorEl = root.querySelector("#chess-color");
   var levelEl = root.querySelector("#chess-level");
@@ -518,6 +519,8 @@
       movesEl.appendChild(li);
     }
     movesEl.scrollTop = movesEl.scrollHeight;
+    movesEl.hidden = sanList.length === 0;
+    noMovesEl.hidden = sanList.length > 0;
 
     colorEl.disabled = levelEl.disabled = !vsComputer();
   }

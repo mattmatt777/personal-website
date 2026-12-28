@@ -50,6 +50,7 @@ Play against the computer, or pass the device back and forth with a friend. Tap 
   </div>
 
   <h2>Moves</h2>
+  <p class="chess-no-moves">No moves yet</p>
   <ol class="chess-moves"></ol>
 </div>
 
