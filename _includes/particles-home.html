@@ -8,48 +8,48 @@
     {% if site.motto %}
     <p class="particles-motto" style="margin: 0 0 1.25em; font-size: 1.1em; font-style: italic; color: var(--color-particles-text); opacity: 0.8">{{ site.motto }}</p>
     {% endif %}
-    <div class="nowrap">
+    <div class="nowrap particles-buttons">
       {% if site.profile.facebook %}
-      <a class="particles-icon" href="{{ site.profile.facebook }}">{% include svg/facebook.svg %}</a>
+      <a class="particles-icon" href="{{ site.profile.facebook }}">{% include svg/facebook.svg %}<span class="particles-label">Facebook</span></a>
       {% endif %}
       {% if site.profile.x %}
-      <a class="particles-icon" href="{{ site.profile.x }}">{% include svg/x.svg %}</a>
+      <a class="particles-icon" href="{{ site.profile.x }}">{% include svg/x.svg %}<span class="particles-label">X</span></a>
       {% endif %}
       {% if site.profile.mastodon %}
-      <a class="particles-icon" rel="me" href="{{ site.profile.mastodon }}">{% include svg/mastodon.svg %}</a>
+      <a class="particles-icon" rel="me" href="{{ site.profile.mastodon }}">{% include svg/mastodon.svg %}<span class="particles-label">Mastodon</span></a>
       {% endif %}
       {% if site.profile.bluesky %}
-      <a class="particles-icon" href="{{ site.profile.bluesky }}">{% include svg/bluesky.svg %}</a>
+      <a class="particles-icon" href="{{ site.profile.bluesky }}">{% include svg/bluesky.svg %}<span class="particles-label">Bluesky</span></a>
       {% endif %}
       {% if site.profile.instagram %}      
-      <a class="particles-icon" href="{{ site.profile.instagram }}">{% include svg/instagram.svg %}</a>
+      <a class="particles-icon" href="{{ site.profile.instagram }}">{% include svg/instagram.svg %}<span class="particles-label">Instagram</span></a>
       {% endif %}
       {% if site.profile.linkedin %}
-      <a class="particles-icon" href="{{ site.profile.linkedin }}">{% include svg/linkedin.svg %}</a>
+      <a class="particles-icon" href="{{ site.profile.linkedin }}">{% include svg/linkedin.svg %}<span class="particles-label">LinkedIn</span></a>
       {% endif %}
       {% if site.profile.xing %}
-      <a class="particles-icon" href="{{ site.profile.xing }}">{% include svg/xing.svg %}</a>
+      <a class="particles-icon" href="{{ site.profile.xing }}">{% include svg/xing.svg %}<span class="particles-label">XING</span></a>
       {% endif %}
       {% if site.profile.stackoverflow %}
-      <a class="particles-icon" href="{{ site.profile.stackoverflow }}">{% include svg/stackoverflow.svg %}</a>
+      <a class="particles-icon" href="{{ site.profile.stackoverflow }}">{% include svg/stackoverflow.svg %}<span class="particles-label">Stack Overflow</span></a>
       {% endif %}
       {% if site.profile.medium %}
-      <a class="particles-icon" href="{{ site.profile.medium }}">{% include svg/medium.svg %}</a>
+      <a class="particles-icon" href="{{ site.profile.medium }}">{% include svg/medium.svg %}<span class="particles-label">Medium</span></a>
       {% endif %}
       {% if site.profile.github %}
-      <a class="particles-icon" href="{{ site.profile.github }}">{% include svg/github.svg %}</a>
+      <a class="particles-icon" href="{{ site.profile.github }}">{% include svg/github.svg %}<span class="particles-label">GitHub</span></a>
       {% endif %}
       {% if site.author.email %}
-      <a class="particles-icon" href="mailto:{{ site.author.email }}">{% include svg/mail.svg %}</a>
+      <a class="particles-icon" href="mailto:{{ site.author.email }}">{% include svg/mail.svg %}<span class="particles-label">Email</span></a>
       {% endif %}
       {% if site.commissions %}
-      <a class="particles-icon" href="{{ '/commissions/' | relative_url }}" title="3D printing commissions">{% include svg/cube-circled.svg %}</a>
+      <a class="particles-icon" href="{{ '/commissions/' | relative_url }}" title="3D printing commissions">{% include svg/cube-circled.svg %}<span class="particles-label">3D printing</span></a>
       {% endif %}
       {% if site.profile.cv != false %}
-      <a class="particles-icon" href="{{ '/cv/' | relative_url }}">{% include svg/cv-circled.svg %}</a>
+      <a class="particles-icon" href="{{ '/cv/' | relative_url }}">{% include svg/cv-circled.svg %}<span class="particles-label">CV</span></a>
       {% endif %}
-      <a class="particles-icon" href="{{ '/chess/' | relative_url }}" title="Chess">{% include svg/chess-circled.svg %}</a>
-      <a class="particles-icon" href="{{ '/blackjack/' | relative_url }}" title="Blackjack">{% include svg/cards-circled.svg %}</a>
+      <a class="particles-icon" href="{{ '/chess/' | relative_url }}" title="Chess">{% include svg/chess-circled.svg %}<span class="particles-label">Chess</span></a>
+      <a class="particles-icon" href="{{ '/blackjack/' | relative_url }}" title="Blackjack">{% include svg/cards-circled.svg %}<span class="particles-label">Blackjack</span></a>
     </div>
   </div>
   <div class="particles-scroll">

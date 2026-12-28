@@ -619,3 +619,54 @@ html[data-theme="dark"] {
   font-size: 0.75em;
   font-weight: 300;
 }
+
+/* Home banner links as labelled pill buttons */
+.particles-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7em;
+  max-width: 40em;
+  margin: 0 auto;
+  white-space: normal;
+}
+
+.particles-buttons .particles-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0.45em 1.1em 0.45em 0.8em;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-particles-text);
+  font-size: 0.95em;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.particles-buttons .particles-icon svg {
+  width: 1.4em;
+  height: 1.4em;
+  transform: none !important;
+}
+
+.particles-buttons .particles-icon svg circle {
+  display: none;
+}
+
+.particles-buttons .particles-icon:hover,
+.particles-buttons .particles-icon:focus-visible {
+  border: 1.5px solid var(--color-particles-text);
+  background: var(--color-particles-text);
+  color: var(--color-particles-background);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.particles-buttons .particles-icon:hover svg path,
+.particles-buttons .particles-icon:focus-visible svg path {
+  stroke: var(--color-particles-background) !important;
+}
