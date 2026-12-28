@@ -41,3 +41,17 @@ bundle exec jekyll serve --config _config.yml,_config.dev.yml
 ```
 
 Then open http://localhost:4000.
+
+## Speed notes
+
+- `assets/fonts/Piazzolla*-latin.woff2` are the theme's Piazzolla fonts cut down to Latin letters and punctuation (about a third of the size). `_sass/_fonts.scss` overrides the theme's font rules to use them, with `font-display: swap` so text appears before the fonts finish loading. To remake them from the theme's originals (needs `pip install fonttools brotli`):
+
+  ```sh
+  pyftsubset Piazzolla-Regular.woff2 --flavor=woff2 --layout-features='*' \
+    --unicodes="U+0000-017F,U+0192,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0304,U+0308,U+030A,U+030C,U+0327,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD" \
+    --output-file=Piazzolla-Regular-latin.woff2
+  ```
+
+  If you change a font file, give it a new name, because `_headers` tells browsers to keep fonts for a year.
+- `_headers` sets cache times on Cloudflare Pages: fonts for a year, CSS and JS for 10 minutes with a background refresh.
+- The theme's `bootstrap.min.js` isn't loaded, since nothing on the site uses Bootstrap's scripts.
