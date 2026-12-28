@@ -58,7 +58,7 @@ Play a few hands against the dealer, practise counting cards, or let the simulat
 
   <div class="bj-footer">
     <span class="bj-toggles">
-      <label class="bj-check"><input type="checkbox" id="bj-show-hint" checked> Show basic strategy hint</label>
+      <label class="bj-check"><input type="checkbox" id="bj-show-hint" checked> Show basic strategy hint (tap to reveal)</label>
       <label class="bj-check"><input type="checkbox" id="bj-show-count"> Show the count</label>
     </span>
     <button id="bj-reset" class="bj-link" type="button">Reset bankroll</button>

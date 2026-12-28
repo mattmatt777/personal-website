@@ -387,8 +387,29 @@
         canSplit: canSplit,
         h17: rules().h17
       });
-      hint.textContent = "Basic strategy says: " + MOVE_NAMES[move] + ".";
+      // The move sits behind a spoiler so you can decide first. It stays revealed
+      // only while the same decision is on the table.
+      var key = table.active + ":" + ranks(h.cards).join(",") + ":" + move;
+      if (hint.dataset.key !== key) {
+        hint.dataset.key = key;
+        hint.textContent = "Basic strategy says: ";
+        var spoiler = document.createElement("button");
+        spoiler.type = "button";
+        spoiler.className = "bj-spoiler";
+        spoiler.textContent = MOVE_NAMES[move];
+        spoiler.setAttribute("aria-label", "Reveal basic strategy hint");
+        spoiler.title = "Click to reveal";
+        spoiler.addEventListener("click", function () {
+          spoiler.classList.add("bj-revealed");
+          spoiler.removeAttribute("aria-label");
+          spoiler.removeAttribute("title");
+          spoiler.disabled = true;
+        });
+        hint.appendChild(spoiler);
+        hint.appendChild(document.createTextNode("."));
+      }
     } else {
+      delete hint.dataset.key;
       hint.textContent = "";
     }
   }

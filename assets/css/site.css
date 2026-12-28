@@ -419,6 +419,33 @@ html[data-theme="dark"] {
   color: var(--bj-muted);
 }
 
+.bj-table .bj-spoiler {
+  padding: 0 0.4em;
+  border: 0;
+  border-radius: 0.25em;
+  font: inherit;
+  font-weight: 600;
+  color: transparent;
+  background-color: var(--bj-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.bj-table .bj-spoiler:hover {
+  background-color: var(--color-link);
+}
+
+.bj-table .bj-spoiler.bj-revealed,
+.bj-table .bj-spoiler.bj-revealed:disabled {
+  color: inherit;
+  background-color: transparent;
+  cursor: default;
+  user-select: auto;
+  opacity: 1;
+  padding: 0;
+}
+
 .bj-actions,
 .bj-chips,
 .bj-betting,
